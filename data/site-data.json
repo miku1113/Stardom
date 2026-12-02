@@ -30,104 +30,326 @@
   "projects": [
     {
       "id": "proj-1",
-      "title": "Office Campus",
-      "category": "commercial",
-      "sector": "Commercial",
-      "location": "Whitefield, Bengaluru",
-      "area": "1,200,000 sq ft",
-      "image": "assets/project-commercial.jpg",
-      "description": "Plan the cooling plant and main power distribution together. Allow space above ceilings for ducts, lighting and sprinkler pipes.",
+      "portfolioNo": 1,
+      "title": "Veer Supremus",
+      "category": "residential",
+      "sector": "Residential",
+      "location": "Surat",
+      "area": "Multi-Tower Residential Development",
+      "hasPhotos": true,
+      "image": "assets/projects/veer-supremus-01.jpg",
+      "gallery": [
+        { "src": "assets/projects/veer-supremus-01.jpg", "caption": "Exterior View (Evening)" },
+        { "src": "assets/projects/veer-supremus-02.jpg", "caption": "Main Entrance" },
+        { "src": "assets/projects/veer-supremus-03.jpg", "caption": "Tower Facade & Courtyard" },
+        { "src": "assets/projects/veer-supremus-04.jpg", "caption": "Central Lawn & Landscape" },
+        { "src": "assets/projects/veer-supremus-05.jpg", "caption": "Landscaped Walkway & Seating Deck" },
+        { "src": "assets/projects/veer-supremus-06.jpg", "caption": "Covered Lounge Deck" },
+        { "src": "assets/projects/veer-supremus-07.jpg", "caption": "Garden Pathway" },
+        { "src": "assets/projects/veer-supremus-08.jpg", "caption": "Sports Court" },
+        { "src": "assets/projects/veer-supremus-09.jpg", "caption": "Swimming Pool & Water Feature" }
+      ],
+      "description": "High-rise residential development in Surat featuring landscaped central courtyard, lounge decks, sports court, and swimming pool water feature.",
       "tags": [
-        "Cooling plant",
-        "Power distribution",
-        "Ceiling coordination"
+        "Residential Project",
+        "Surat",
+        "9 Photos"
       ],
       "featured": true,
       "completionYear": "2025"
     },
     {
       "id": "proj-2",
-      "title": "Residential Towers",
+      "portfolioNo": 2,
+      "title": "Biodiversity Park",
+      "category": "landscape",
+      "sector": "Landscape",
+      "location": "Surat",
+      "area": "Riverfront Public Park",
+      "hasPhotos": true,
+      "image": "assets/projects/biodiversity-park-03.jpg",
+      "gallery": [
+        { "src": "assets/projects/biodiversity-park-01.jpg", "caption": "Landscaped Walkway" },
+        { "src": "assets/projects/biodiversity-park-02.jpg", "caption": "Walkway (Night View)" },
+        { "src": "assets/projects/biodiversity-park-03.jpg", "caption": "Gardens, Hedge Maze & Pond (Aerial View)" },
+        { "src": "assets/projects/biodiversity-park-04.jpg", "caption": "Site Context (Aerial View)" },
+        { "src": "assets/projects/biodiversity-park-05.jpg", "caption": "Main Entrance Gate" },
+        { "src": "assets/projects/biodiversity-park-06.jpg", "caption": "Riverfront Park (Aerial View)" }
+      ],
+      "description": "Large-scale riverfront landscape park in Surat featuring illuminated pedestrian walkways, hedge maze, pond, and landscaped public gardens.",
+      "tags": [
+        "Landscape Project",
+        "Surat",
+        "6 Photos"
+      ],
+      "featured": true,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-6",
+      "portfolioNo": 6,
+      "title": "NSTI (Women)",
+      "category": "institutional",
+      "sector": "Institutional",
+      "location": "Vadodara",
+      "area": "Institutional Campus",
+      "hasPhotos": true,
+      "image": "assets/projects/nsti-women-04.jpg",
+      "gallery": [
+        { "src": "assets/projects/nsti-women-01.jpg", "caption": "Front Elevation (Panoramic)" },
+        { "src": "assets/projects/nsti-women-02.jpg", "caption": "Campus Pathway" },
+        { "src": "assets/projects/nsti-women-03.jpg", "caption": "Main Entrance" },
+        { "src": "assets/projects/nsti-women-04.jpg", "caption": "Front Elevation" },
+        { "src": "assets/projects/nsti-women-05.jpg", "caption": "Campus Approach" },
+        { "src": "assets/projects/nsti-women-06.jpg", "caption": "Front Elevation with Landscape" }
+      ],
+      "description": "National Skill Training Institute (Women) institutional campus in Vadodara, including main academic building, campus approach, and landscaped grounds.",
+      "tags": [
+        "Institutional Project",
+        "Vadodara",
+        "6 Photos"
+      ],
+      "featured": true,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-8",
+      "portfolioNo": 8,
+      "title": "Shivay North Shore",
       "category": "residential",
       "sector": "Residential",
-      "location": "Worli, Mumbai",
-      "area": "850,000 sq ft",
-      "image": "assets/project-multifamily.jpg",
-      "description": "Divide water supply into pressure zones. Align the vertical routes for pipes and cables with the floor plans.",
+      "location": "Surat",
+      "area": "Riverside Residential Towers",
+      "hasPhotos": true,
+      "image": "assets/projects/shivay-north-shore-02.jpg",
+      "gallery": [
+        { "src": "assets/projects/shivay-north-shore-01.jpg", "caption": "River View (Dusk)" },
+        { "src": "assets/projects/shivay-north-shore-02.jpg", "caption": "Evening View" },
+        { "src": "assets/projects/shivay-north-shore-03.jpg", "caption": "Exterior View" },
+        { "src": "assets/projects/shivay-north-shore-04.jpg", "caption": "Zen Garden (Night View)" },
+        { "src": "assets/projects/shivay-north-shore-05.jpg", "caption": "Event Plaza" },
+        { "src": "assets/projects/shivay-north-shore-06.jpg", "caption": "Podium Garden & Pavilions" },
+        { "src": "assets/projects/shivay-north-shore-07.jpg", "caption": "Main Entrance Gate" }
+      ],
+      "description": "Waterfront residential complex in Surat designed with podium gardens, pavilions, event plaza, and zen garden.",
       "tags": [
-        "Water pressure zones",
-        "Service risers",
-        "Stairwell ventilation"
+        "Residential Project",
+        "Surat",
+        "7 Photos"
+      ],
+      "featured": true,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-10",
+      "portfolioNo": 10,
+      "title": "Coral Aroma",
+      "category": "residential",
+      "sector": "Residential",
+      "location": "Surat",
+      "area": "Residential Towers & Club Amenities",
+      "hasPhotos": true,
+      "image": "assets/projects/coral-aroma-01.jpg",
+      "gallery": [
+        { "src": "assets/projects/coral-aroma-01.jpg", "caption": "Entrance & Facade (Evening)" },
+        { "src": "assets/projects/coral-aroma-02.jpg", "caption": "Exterior View" },
+        { "src": "assets/projects/coral-aroma-03.jpg", "caption": "Gymnasium" },
+        { "src": "assets/projects/coral-aroma-04.jpg", "caption": "Banquet Hall" },
+        { "src": "assets/projects/coral-aroma-05.jpg", "caption": "Towers (Upward View)" },
+        { "src": "assets/projects/coral-aroma-06.jpg", "caption": "Aerial View" },
+        { "src": "assets/projects/coral-aroma-07.jpg", "caption": "Central Courtyard Garden" }
+      ],
+      "description": "Twin-tower residential development in Surat featuring gymnasium, banquet hall, landscaped central courtyard garden, and entrance promenade.",
+      "tags": [
+        "Residential Project",
+        "Surat",
+        "7 Photos"
+      ],
+      "featured": true,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-11",
+      "portfolioNo": 11,
+      "title": "The Bean Bro Cafe",
+      "category": "hospitality",
+      "sector": "Hospitality",
+      "location": "Satara, Maharashtra",
+      "area": "Cafe & Outdoor Terrace",
+      "hasPhotos": true,
+      "image": "assets/projects/the-bean-bro-cafe-02.jpg",
+      "gallery": [
+        { "src": "assets/projects/the-bean-bro-cafe-01.jpg", "caption": "Covered Walkway" },
+        { "src": "assets/projects/the-bean-bro-cafe-02.jpg", "caption": "Glass Facade & Deck (Night)" },
+        { "src": "assets/projects/the-bean-bro-cafe-03.jpg", "caption": "Stone Pathway with Edge Lighting" },
+        { "src": "assets/projects/the-bean-bro-cafe-04.jpg", "caption": "Stone Pathway (Night)" },
+        { "src": "assets/projects/the-bean-bro-cafe-05.jpg", "caption": "Stepped Seating" },
+        { "src": "assets/projects/the-bean-bro-cafe-06.jpg", "caption": "Washroom" },
+        { "src": "assets/projects/the-bean-bro-cafe-07.jpg", "caption": "Handcrafted Bamboo Pendant Lights" },
+        { "src": "assets/projects/the-bean-bro-cafe-08.jpg", "caption": "Outdoor Terrace (Dusk)" },
+        { "src": "assets/projects/the-bean-bro-cafe-09.jpg", "caption": "Interior Lounge & Bar Counter" },
+        { "src": "assets/projects/the-bean-bro-cafe-10.jpg", "caption": "Cane Pendant Lights" },
+        { "src": "assets/projects/the-bean-bro-cafe-11.jpg", "caption": "Interior Flooring Pattern & Bar" },
+        { "src": "assets/projects/the-bean-bro-cafe-12.jpg", "caption": "Cafe Frontage (Dusk)" },
+        { "src": "assets/projects/the-bean-bro-cafe-13.jpg", "caption": "View Through Glass Facade" },
+        { "src": "assets/projects/the-bean-bro-cafe-14.jpg", "caption": "Window Bar Seating" },
+        { "src": "assets/projects/the-bean-bro-cafe-15.jpg", "caption": "Bar Counter" },
+        { "src": "assets/projects/the-bean-bro-cafe-16.jpg", "caption": "Interior Seating & Bar" }
+      ],
+      "description": "Hospitality project in Satara, Maharashtra with glass facade, edge-lit stone pathways, outdoor terrace, stepped seating, washrooms, and interior bar lounge lighting.",
+      "tags": [
+        "Hospitality Project",
+        "Satara, Maharashtra",
+        "16 Photos"
+      ],
+      "featured": true,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-12",
+      "portfolioNo": 12,
+      "title": "Divyesh Apartment",
+      "category": "residential",
+      "sector": "Residential",
+      "location": "Valsad",
+      "area": "Mixed-Use Residential",
+      "hasPhotos": true,
+      "image": "assets/projects/divyesh-apartment-01.jpg",
+      "gallery": [
+        { "src": "assets/projects/divyesh-apartment-01.jpg", "caption": "Exterior View" }
+      ],
+      "description": "Multi-storey residential and ground-level retail apartment building in Valsad.",
+      "tags": [
+        "Residential Project",
+        "Valsad",
+        "1 Photo"
+      ],
+      "featured": true,
+      "completionYear": "2024"
+    },
+    {
+      "id": "proj-13",
+      "portfolioNo": 13,
+      "title": "Veer Amanta",
+      "category": "residential",
+      "sector": "Residential",
+      "location": "Surat",
+      "area": "Residential Towers & Courtyard",
+      "hasPhotos": true,
+      "image": "assets/projects/veer-amanta-01.jpg",
+      "gallery": [
+        { "src": "assets/projects/veer-amanta-01.jpg", "caption": "Exterior View" },
+        { "src": "assets/projects/veer-amanta-02.jpg", "caption": "Courtyard & Garden Pavilions" },
+        { "src": "assets/projects/veer-amanta-03.jpg", "caption": "Exterior View (Evening) & Entrance" },
+        { "src": "assets/projects/veer-amanta-04.jpg", "caption": "Seating Pavilions" }
+      ],
+      "description": "Contemporary residential towers in Surat complete with evening facade lighting, courtyard greens, and shaded garden seating pavilions.",
+      "tags": [
+        "Residential Project",
+        "Surat",
+        "4 Photos"
       ],
       "featured": true,
       "completionYear": "2025"
     },
     {
       "id": "proj-3",
-      "title": "Hospital",
+      "portfolioNo": 3,
+      "title": "SDH Health Center",
       "category": "healthcare",
       "sector": "Healthcare",
-      "location": "Gurgaon, Haryana",
-      "area": "620,000 sq ft",
-      "image": "assets/project-healthcare.jpg",
-      "description": "Separate ventilation for clinical spaces from the rest of the building. Identify which rooms and equipment need backup power.",
+      "location": "Umarpada",
+      "area": "Sub-District Health Center",
+      "hasPhotos": false,
+      "image": "",
+      "gallery": [],
+      "description": "Sub-District Hospital (SDH) healthcare infrastructure and MEP building services engineering in Umarpada.",
       "tags": [
-        "Clinical ventilation",
-        "Backup power",
-        "Medical gas"
+        "Healthcare Facility",
+        "MEP Engineering",
+        "Umarpada"
       ],
-      "featured": true,
+      "featured": false,
       "completionYear": "2024"
     },
     {
       "id": "proj-4",
-      "title": "Logistics Warehouse",
-      "category": "industrial",
-      "sector": "Industrial",
-      "location": "Chakan, Pune",
-      "area": "650,000 sq ft",
-      "image": "assets/mep-blueprint-hero.svg",
-      "description": "Set sprinkler layouts around storage rack heights and aisle widths. Plan ventilation around loading areas and work zones.",
+      "portfolioNo": 4,
+      "title": "CSC Health Center",
+      "category": "healthcare",
+      "sector": "Healthcare",
+      "location": "Umarpada",
+      "area": "Community Health Center",
+      "hasPhotos": false,
+      "image": "",
+      "gallery": [],
+      "description": "Community health center facility engineering covering power, plumbing, ventilation, and clinical utility distribution in Umarpada.",
       "tags": [
-        "Sprinklers",
-        "Ventilation",
-        "Stormwater drainage"
+        "Healthcare Facility",
+        "MEP Engineering",
+        "Umarpada"
       ],
-      "featured": true,
+      "featured": false,
       "completionYear": "2024"
     },
     {
       "id": "proj-5",
-      "title": "Data Centre",
-      "category": "datacenter",
-      "sector": "Data Centres",
-      "location": "Navi Mumbai, Maharashtra",
-      "area": "400,000 sq ft (30 MW IT Load)",
-      "image": "assets/stat-data-center.jpg",
-      "description": "Plan cooling and power for the equipment load. Work out which systems need a backup if the primary equipment goes offline.",
+      "portfolioNo": 5,
+      "title": "Maharana Pratap Community Hall",
+      "category": "institutional",
+      "sector": "Institutional & Civic",
+      "location": "Gopipura, Surat",
+      "area": "Public Community Hall",
+      "hasPhotos": false,
+      "image": "",
+      "gallery": [],
+      "description": "Public civic gathering hall in Gopipura, Surat engineered for high-occupancy HVAC, electrical distribution, plumbing, and fire safety.",
       "tags": [
-        "Equipment cooling",
-        "Backup power",
-        "Fire detection"
+        "Civic & Community",
+        "MEP Engineering",
+        "Gopipura, Surat"
       ],
-      "featured": true,
-      "completionYear": "2026"
+      "featured": false,
+      "completionYear": "2024"
     },
     {
-      "id": "proj-6",
-      "title": "Underground Station",
-      "category": "infrastructure",
-      "sector": "Transport",
-      "location": "Central Delhi",
-      "area": "3-Level Underground Station",
-      "image": "assets/stat-metro-transit.jpg",
-      "description": "Coordinate station ventilation and smoke control with the station layout and passenger escape routes.",
+      "id": "proj-7",
+      "portfolioNo": 7,
+      "title": "50-Bed Hospital",
+      "category": "healthcare",
+      "sector": "Healthcare",
+      "location": "Magdalla, Surat",
+      "area": "50-Bed Multi-Care Hospital",
+      "hasPhotos": false,
+      "image": "",
+      "gallery": [],
+      "description": "50-bed hospital development in Magdalla, Surat designed with clinical ventilation, backup electrical power, and hospital plumbing systems.",
       "tags": [
-        "Ventilation",
-        "Smoke control",
-        "Emergency lighting"
+        "50-Bed Healthcare",
+        "MEP Engineering",
+        "Magdalla, Surat"
       ],
-      "featured": true,
+      "featured": false,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-9",
+      "portfolioNo": 9,
+      "title": "MMH Hospital",
+      "category": "healthcare",
+      "sector": "Healthcare",
+      "location": "Vesu, Surat",
+      "area": "Hospital Development",
+      "hasPhotos": false,
+      "image": "",
+      "gallery": [],
+      "description": "Hospital building services engineering in Vesu, Surat supporting medical utility coordination, fire protection, and electrical load planning.",
+      "tags": [
+        "Healthcare Facility",
+        "MEP Engineering",
+        "Vesu, Surat"
+      ],
+      "featured": false,
       "completionYear": "2025"
     }
   ],

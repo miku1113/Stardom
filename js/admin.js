@@ -182,9 +182,13 @@ function renderProjects() {
 
   grid.innerHTML = filtered.map(p => {
     const tags = Array.isArray(p.tags) ? p.tags : [];
+    const hasImg = Boolean(p.image && p.hasPhotos !== false);
+    const imgBlock = hasImg
+      ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="grid-item-img">`
+      : `<div class="grid-item-img" style="display:flex; align-items:center; justify-content:center; background:#0F172A; color:#64748B; font-size:12px; font-weight:600; border-bottom:1px solid #1E293B;">Directory Listing (No Photo)</div>`;
     return `
       <div class="grid-item-card">
-        <img src="${escapeHtml(p.image || 'assets/project-commercial.jpg')}" alt="${escapeHtml(p.title)}" class="grid-item-img" onerror="this.src='assets/project-commercial.jpg'">
+        ${imgBlock}
         <div class="grid-item-body">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
             <span class="sidebar-badge" style="background:rgba(2,132,199,0.2); color:#38BDF8; border-color:rgba(2,132,199,0.4);">${escapeHtml(p.category)}</span>
@@ -455,6 +459,7 @@ async function handleProjectSubmit(e) {
   const id = document.getElementById('projectId').value;
   const isEdit = Boolean(id);
 
+  const rawImage = document.getElementById('projectImageUrl').value.trim();
   const payload = {
     title: document.getElementById('projectTitle').value.trim(),
     category: document.getElementById('projectCategory').value,
@@ -462,7 +467,8 @@ async function handleProjectSubmit(e) {
     location: document.getElementById('projectLocation').value.trim(),
     area: document.getElementById('projectArea').value.trim(),
     completionYear: document.getElementById('projectYear').value.trim(),
-    image: document.getElementById('projectImageUrl').value.trim() || 'assets/project-commercial.jpg',
+    image: rawImage,
+    hasPhotos: Boolean(rawImage),
     tags: document.getElementById('projectTags').value.split(',').map(s => s.trim()).filter(Boolean),
     description: document.getElementById('projectDescription').value.trim(),
     featured: document.getElementById('projectFeatured').checked

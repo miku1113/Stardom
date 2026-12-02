@@ -1202,3 +1202,116 @@ body.light-theme .logo-light,
   color: #94A3B8 !important;
 }
 
+/* Portfolio Summary, Two-Section Directory & Lightbox in Light Mode */
+.light-theme .portfolio-summary-strip {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+}
+
+.light-theme .portfolio-stat-pill {
+  color: #475569 !important;
+}
+
+.light-theme .portfolio-stat-pill strong {
+  color: #0F172A !important;
+}
+
+.light-theme .portfolio-jump-link {
+  background: #FFF7ED !important;
+  border-color: rgba(250, 107, 5, 0.35) !important;
+  color: #C2410C !important;
+}
+
+.light-theme .portfolio-jump-link:hover {
+  background: var(--color-copper-gradient) !important;
+  color: #FFFFFF !important;
+}
+
+.light-theme .portfolio-section-title {
+  color: #0F172A !important;
+}
+
+.light-theme .portfolio-section-subtitle {
+  color: #475569 !important;
+}
+
+.light-theme .portfolio-count-badge {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #334155 !important;
+}
+
+.light-theme .portfolio-card .btn-gallery {
+  background: #FFF7ED !important;
+  border-color: rgba(250, 107, 5, 0.4) !important;
+  color: #C2410C !important;
+}
+
+.light-theme .portfolio-card .btn-gallery:hover {
+  background: var(--color-copper-gradient) !important;
+  border-color: var(--color-copper) !important;
+  color: #FFFFFF !important;
+}
+
+.light-theme .portfolio-directory-section {
+  border-top: 1px solid #E2E8F0 !important;
+}
+
+.light-theme .project-roster-item {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0 !important;
+  border-left: 3px solid var(--color-copper) !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05) !important;
+}
+
+.light-theme .project-roster-item:hover {
+  border-color: #CBD5E1 !important;
+  border-left-color: var(--color-copper) !important;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09) !important;
+}
+
+.light-theme .roster-icon-box {
+  background: #FFF7ED !important;
+  border-color: #FFEDD5 !important;
+}
+
+.light-theme .roster-ref-no {
+  color: #64748B !important;
+}
+
+.light-theme .roster-sector-pill {
+  background: #FFF7ED !important;
+  border-color: #FED7AA !important;
+  color: #C2410C !important;
+}
+
+.light-theme .roster-location {
+  color: #475569 !important;
+}
+
+.light-theme .roster-title {
+  color: #0F172A !important;
+}
+
+.light-theme .roster-desc {
+  color: #475569 !important;
+}
+
+.light-theme .roster-actions-col .btn-outline {
+  background: #F8FAFC !important;
+  border: 1.5px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+.light-theme .roster-actions-col .btn-outline:hover {
+  background: var(--color-copper-gradient) !important;
+  border-color: var(--color-copper) !important;
+  color: #FFFFFF !important;
+}
+
+.light-theme .portfolio-empty-filter {
+  border-color: #CBD5E1 !important;
+  color: #64748B !important;
+}
+
+

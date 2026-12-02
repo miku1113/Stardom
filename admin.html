@@ -260,11 +260,14 @@
                 <input type="text" id="projectSearchInput" class="admin-input search-input" placeholder="Search projects...">
                 <select id="projectCategoryFilter" class="admin-select" style="width: auto;">
                   <option value="all">All Sectors</option>
-                  <option value="commercial">Commercial</option>
                   <option value="residential">Residential</option>
                   <option value="healthcare">Healthcare</option>
+                  <option value="institutional">Institutional</option>
+                  <option value="landscape">Landscape</option>
+                  <option value="hospitality">Hospitality</option>
+                  <option value="commercial">Commercial</option>
                   <option value="industrial">Industrial</option>
-                  <option value="infrastructure">Infrastructure</option>
+                  <option value="infrastructure">Transit & Infrastructure</option>
                   <option value="datacenter">Data Center</option>
                 </select>
                 <button class="btn-admin btn-admin-primary" id="openNewProjectModalBtn">
@@ -503,9 +506,12 @@
           <div class="form-field">
             <label class="form-label">Category Sector *</label>
             <select id="projectCategory" class="admin-select" required>
+              <option value="residential">Residential</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="institutional">Institutional</option>
+              <option value="landscape">Landscape</option>
+              <option value="hospitality">Hospitality</option>
               <option value="commercial">Commercial Tech Campus</option>
-              <option value="residential">High-Rise Residential</option>
-              <option value="healthcare">Super-Specialty Hospital</option>
               <option value="industrial">Logistics & Industrial</option>
               <option value="infrastructure">Transit & Infrastructure</option>
               <option value="datacenter">Hyperscale Data Center</option>

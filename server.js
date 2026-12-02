@@ -254,14 +254,18 @@ const server = http.createServer(async (req, res) => {
       const data = readSiteData();
       data.projects = data.projects || [];
 
+      const imgPath = typeof body.image === 'string' ? body.image.trim() : '';
       const newProject = {
         id: 'proj-' + Date.now(),
+        portfolioNo: body.portfolioNo || (data.projects.length + 1),
         title: body.title || 'Untitled Project',
-        category: body.category || 'commercial',
+        category: body.category || 'residential',
         sector: body.sector || '',
         location: body.location || '',
         area: body.area || '',
-        image: body.image || 'assets/project-commercial.jpg',
+        hasPhotos: body.hasPhotos !== undefined ? Boolean(body.hasPhotos) : Boolean(imgPath),
+        image: imgPath,
+        gallery: Array.isArray(body.gallery) ? body.gallery : (imgPath ? [{ src: imgPath, caption: body.title || 'Project Photo' }] : []),
         description: body.description || '',
         tags: Array.isArray(body.tags) ? body.tags : (body.tags ? body.tags.split(',').map(s => s.trim()) : []),
         featured: Boolean(body.featured),

@@ -116,24 +116,67 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // --- 4. Portfolio Filters ---
+  // --- 4. Portfolio Filters (Two-Section Showcase + Roster) ---
   const filterBtns = document.querySelectorAll('.filter-btn');
+
+  function applyPortfolioFilter(filter) {
+    const showcaseSection = document.getElementById('featured-projects');
+    const directorySection = document.getElementById('project-directory');
+    const photoBadge = document.getElementById('photoProjectsCount');
+    const listBadge = document.getElementById('listProjectsCount');
+
+    let photoVisible = 0;
+    let totalPhotosVisible = 0;
+    document.querySelectorAll('.portfolio-card').forEach(card => {
+      if (filter === 'all' || card.getAttribute('data-category') === filter) {
+        card.style.display = 'flex';
+        photoVisible++;
+        try {
+          const g = JSON.parse(card.getAttribute('data-gallery') || '[]');
+          totalPhotosVisible += Array.isArray(g) && g.length ? g.length : 1;
+        } catch (e) {
+          totalPhotosVisible += 1;
+        }
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    let listVisible = 0;
+    document.querySelectorAll('.project-roster-item').forEach(item => {
+      if (filter === 'all' || item.getAttribute('data-category') === filter) {
+        item.style.display = 'grid';
+        listVisible++;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    if (showcaseSection) {
+      showcaseSection.style.display = photoVisible > 0 ? 'block' : 'none';
+    }
+    if (directorySection) {
+      directorySection.style.display = listVisible > 0 ? 'block' : 'none';
+      if (directorySection) {
+        directorySection.style.marginTop = photoVisible > 0 ? '' : '0';
+        directorySection.style.paddingTop = photoVisible > 0 ? '' : '12px';
+        directorySection.style.borderTop = photoVisible > 0 ? '' : 'none';
+      }
+    }
+    if (photoBadge) {
+      photoBadge.textContent = `${photoVisible} Project${photoVisible === 1 ? '' : 's'} \u2022 ${totalPhotosVisible} Photo${totalPhotosVisible === 1 ? '' : 's'}`;
+    }
+    if (listBadge) {
+      listBadge.textContent = `${listVisible} Project${listVisible === 1 ? '' : 's'}`;
+    }
+  }
 
   if (filterBtns.length > 0) {
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter');
-
-        document.querySelectorAll('.portfolio-card').forEach(card => {
-          if (filter === 'all' || card.getAttribute('data-category') === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
+        applyPortfolioFilter(btn.getAttribute('data-filter') || 'all');
       });
     });
   }
@@ -485,37 +528,203 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- 10. Dynamic Portfolio Hydration from Admin Database ---
+  // --- 10. Dynamic Portfolio Hydration & Gallery Lightbox ---
   const portfolioGrid = document.querySelector('.portfolio-grid');
+  const rosterList = document.querySelector('.project-roster-list');
+
   if (portfolioGrid) {
     fetch('/api/projects')
       .then(res => res.json())
       .then(projects => {
         if (Array.isArray(projects) && projects.length > 0) {
-          portfolioGrid.innerHTML = projects.map(p => {
-            const tags = Array.isArray(p.tags) ? p.tags : [];
-            return `
-              <div class="portfolio-card" data-category="${escapeHtml(p.category || 'commercial')}">
-                <div class="portfolio-img-box">
-                  <img src="${escapeHtml(p.image || 'assets/project-commercial.jpg')}" alt="${escapeHtml(p.title)}" onerror="this.src='assets/project-commercial.jpg'">
-                  <span class="portfolio-tag-overlay">${escapeHtml(p.sector || p.category || 'Engineering')}</span>
-                </div>
-                <div class="portfolio-details">
-                  <h3>${escapeHtml(p.title)}</h3>
-                  <p>${escapeHtml(p.description)}</p>
-                  <div class="project-meta-chips">
-                    ${tags.map(t => `<span class="meta-chip">${escapeHtml(t)}</span>`).join('')}
-                  </div>
-                  <button class="btn btn-outline trigger-modal" style="padding:10px 20px; font-size:13.5px;">Discuss your project</button>
-                </div>
-              </div>
-            `;
-          }).join('');
+          const photoProjects = projects.filter(p => p.hasPhotos !== false && p.image);
+          const listProjects = projects.filter(p => p.hasPhotos === false || !p.image);
 
-          document.querySelector('.filter-btn.active')?.click();
+          if (photoProjects.length > 0) {
+            portfolioGrid.innerHTML = photoProjects.map((p, idx) => {
+              const tags = Array.isArray(p.tags) ? p.tags : [];
+              const gallery = Array.isArray(p.gallery) && p.gallery.length > 0
+                ? p.gallery
+                : [{ src: p.image, caption: p.title }];
+              const photoCount = gallery.length;
+              const numLabel = String(p.portfolioNo || idx + 1).padStart(2, '0');
+              const galleryAttr = escapeHtml(JSON.stringify(gallery));
+              return `
+                <div class="portfolio-card" data-category="${escapeHtml(p.category || 'residential')}" data-project-title="${escapeHtml(p.title)}" data-project-location="${escapeHtml(p.location || 'India')}" data-gallery="${galleryAttr}">
+                  <div class="portfolio-img-box has-gallery">
+                    <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy">
+                    <span class="portfolio-tag-overlay">${escapeHtml(p.sector || p.category || 'Engineering')}</span>
+                    <span class="portfolio-photo-count">
+                      <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                      <span>${photoCount} ${photoCount === 1 ? 'Photo' : 'Photos'}</span>
+                    </span>
+                    <div class="portfolio-location-tag">
+                      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                      <span>${escapeHtml(p.location || 'India')}</span>
+                    </div>
+                  </div>
+                  <div class="portfolio-details">
+                    <div class="portfolio-header-area">
+                      <div class="portfolio-subloc">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        <span>Portfolio #${numLabel} &bull; ${escapeHtml(p.location || 'India')}</span>
+                      </div>
+                      <h3>${escapeHtml(p.title)}</h3>
+                    </div>
+                    <p>${escapeHtml(p.description)}</p>
+                    <div class="project-meta-chips">
+                      ${tags.map(t => `<span class="meta-chip">${escapeHtml(t)}</span>`).join('')}
+                    </div>
+                    <div class="portfolio-card-actions">
+                      <button type="button" class="btn-gallery trigger-gallery">View ${photoCount === 1 ? 'Photo' : 'Photos'} (${photoCount})</button>
+                      <button type="button" class="btn btn-outline trigger-modal">Enquire &rarr;</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+
+          if (rosterList && listProjects.length > 0) {
+            rosterList.innerHTML = listProjects.map((p, idx) => {
+              const tags = Array.isArray(p.tags) ? p.tags : [];
+              const numLabel = String(p.portfolioNo || idx + 1).padStart(2, '0');
+              const isHealthcare = (p.category || '').toLowerCase() === 'healthcare';
+              const iconSvg = isHealthcare
+                ? '<svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></svg>'
+                : '<svg viewBox="0 0 24 24"><path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z"/></svg>';
+              return `
+                <article class="project-roster-item" data-category="${escapeHtml(p.category || 'healthcare')}">
+                  <div class="roster-badge-col">
+                    <div class="roster-icon-box" aria-hidden="true">${iconSvg}</div>
+                    <span class="roster-ref-no">#${numLabel}</span>
+                  </div>
+                  <div class="roster-main-col">
+                    <div class="roster-top-meta">
+                      <span class="roster-sector-pill">${escapeHtml(p.sector || p.category || 'Engineering')}</span>
+                      <span class="roster-location">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        ${escapeHtml(p.location || 'India')}
+                      </span>
+                    </div>
+                    <h3 class="roster-title">${escapeHtml(p.title)}</h3>
+                    <p class="roster-desc">${escapeHtml(p.description)}</p>
+                    <div class="roster-tags">
+                      ${tags.map(t => `<span class="meta-chip">${escapeHtml(t)}</span>`).join('')}
+                    </div>
+                  </div>
+                  <div class="roster-actions-col">
+                    <button type="button" class="btn btn-outline trigger-modal">Discuss similar project &rarr;</button>
+                  </div>
+                </article>
+              `;
+            }).join('');
+          }
+
+          const activeFilterBtn = document.querySelector('.filter-btn.active');
+          if (activeFilterBtn) {
+            applyPortfolioFilter(activeFilterBtn.getAttribute('data-filter') || 'all');
+          }
         }
       })
-      .catch(err => console.log('Serving default portfolio view'));
+      .catch(() => console.log('Serving default portfolio view'));
+  }
+
+  // Interactive Project Photo Gallery Lightbox
+  const galleryModal = document.getElementById('projectGalleryLightbox');
+  if (galleryModal) {
+    const galleryTitle = document.getElementById('galleryLightboxTitle');
+    const galleryMeta = document.getElementById('galleryLightboxMeta');
+    const galleryMainImg = document.getElementById('galleryMainImage');
+    const galleryCaption = document.getElementById('galleryCaptionText');
+    const galleryCounter = document.getElementById('galleryCounterText');
+    const galleryThumbs = document.getElementById('galleryThumbs');
+    const galleryCloseBtn = document.getElementById('galleryLightboxClose');
+    const galleryPrevBtn = document.getElementById('galleryPrevBtn');
+    const galleryNextBtn = document.getElementById('galleryNextBtn');
+
+    let currentPhotos = [];
+    let currentIndex = 0;
+
+    function renderGallerySlide(index) {
+      if (!currentPhotos.length) return;
+      currentIndex = (index + currentPhotos.length) % currentPhotos.length;
+      const item = currentPhotos[currentIndex];
+      galleryMainImg.src = item.src;
+      galleryMainImg.alt = `${galleryTitle.textContent} - ${item.caption || ''}`;
+      galleryCaption.textContent = item.caption || '';
+      galleryCounter.textContent = `${currentIndex + 1} / ${currentPhotos.length}`;
+
+      const hasMulti = currentPhotos.length > 1;
+      galleryPrevBtn.style.display = hasMulti ? 'inline-flex' : 'none';
+      galleryNextBtn.style.display = hasMulti ? 'inline-flex' : 'none';
+      galleryThumbs.style.display = hasMulti ? 'flex' : 'none';
+
+      galleryThumbs.querySelectorAll('.gallery-thumb-btn').forEach((btn, i) => {
+        btn.classList.toggle('is-active', i === currentIndex);
+        if (i === currentIndex) {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
+    }
+
+    function openProjectGallery(photos, title, location) {
+      if (!Array.isArray(photos) || !photos.length) return;
+      currentPhotos = photos;
+      galleryTitle.textContent = title || 'Project Photos';
+      galleryMeta.textContent = location ? `${location} \u2022 ${photos.length} Photo${photos.length === 1 ? '' : 's'}` : '';
+
+      galleryThumbs.innerHTML = photos.map((p, i) => `
+        <button type="button" class="gallery-thumb-btn${i === 0 ? ' is-active' : ''}" data-thumb-index="${i}" aria-label="View photo ${i + 1}: ${escapeHtml(p.caption || '')}">
+          <img src="${escapeHtml(p.src)}" alt="${escapeHtml(p.caption || '')}" loading="lazy">
+        </button>
+      `).join('');
+
+      renderGallerySlide(0);
+      galleryModal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      galleryCloseBtn.focus({ preventScroll: true });
+    }
+
+    function closeProjectGallery() {
+      galleryModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('click', event => {
+      const trigger = event.target.closest('.trigger-gallery, .portfolio-img-box.has-gallery');
+      if (!trigger) return;
+      const card = trigger.closest('.portfolio-card');
+      if (!card) return;
+
+      event.preventDefault();
+      try {
+        const photos = JSON.parse(card.getAttribute('data-gallery') || '[]');
+        const title = card.getAttribute('data-project-title') || card.querySelector('h3')?.textContent || 'Project Photos';
+        const location = card.getAttribute('data-project-location') || '';
+        openProjectGallery(photos, title, location);
+      } catch (e) {}
+    });
+
+    galleryThumbs.addEventListener('click', event => {
+      const thumb = event.target.closest('.gallery-thumb-btn');
+      if (!thumb) return;
+      renderGallerySlide(Number(thumb.getAttribute('data-thumb-index') || 0));
+    });
+
+    galleryPrevBtn.addEventListener('click', () => renderGallerySlide(currentIndex - 1));
+    galleryNextBtn.addEventListener('click', () => renderGallerySlide(currentIndex + 1));
+    galleryCloseBtn.addEventListener('click', closeProjectGallery);
+    galleryModal.addEventListener('click', event => {
+      if (event.target === galleryModal) closeProjectGallery();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (!galleryModal.classList.contains('is-open')) return;
+      if (event.key === 'Escape') closeProjectGallery();
+      else if (event.key === 'ArrowLeft') renderGallerySlide(currentIndex - 1);
+      else if (event.key === 'ArrowRight') renderGallerySlide(currentIndex + 1);
+    });
   }
 
   function escapeHtml(str) {
