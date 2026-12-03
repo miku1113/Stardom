@@ -7011,6 +7011,11 @@ body.light-theme .logo-light,
   box-shadow: 0 4px 16px var(--color-copper-glow);
 }
 
+/* Temporarily hide client reviews / testimonials section */
+#testimonials {
+  display: none !important;
+}
+
 .portfolio-empty-filter {
   padding: 36px 24px;
   text-align: center;

@@ -67,20 +67,19 @@
       "location": "Surat",
       "area": "Riverfront Public Park",
       "hasPhotos": true,
-      "image": "assets/projects/biodiversity-park-03.jpg",
+      "image": "assets/projects/biodiversity-park-05.jpg",
       "gallery": [
         { "src": "assets/projects/biodiversity-park-01.jpg", "caption": "Landscaped Walkway" },
         { "src": "assets/projects/biodiversity-park-02.jpg", "caption": "Walkway (Night View)" },
-        { "src": "assets/projects/biodiversity-park-03.jpg", "caption": "Gardens, Hedge Maze & Pond (Aerial View)" },
-        { "src": "assets/projects/biodiversity-park-04.jpg", "caption": "Site Context (Aerial View)" },
-        { "src": "assets/projects/biodiversity-park-05.jpg", "caption": "Main Entrance Gate" },
-        { "src": "assets/projects/biodiversity-park-06.jpg", "caption": "Riverfront Park (Aerial View)" }
+        { "src": "assets/projects/biodiversity-park-03.jpg", "caption": "Site Context (Aerial View)" },
+        { "src": "assets/projects/biodiversity-park-04.jpg", "caption": "Main Entrance Gate" },
+        { "src": "assets/projects/biodiversity-park-05.jpg", "caption": "Riverfront Park (Aerial View)" }
       ],
-      "description": "Large-scale riverfront landscape park in Surat featuring illuminated pedestrian walkways, hedge maze, pond, and landscaped public gardens.",
+      "description": "Large-scale riverfront landscape park in Surat featuring illuminated pedestrian walkways, site landscaping, and riverfront public grounds.",
       "tags": [
         "Landscape Project",
         "Surat",
-        "6 Photos"
+        "5 Photos"
       ],
       "featured": true,
       "completionYear": "2025"
@@ -247,6 +246,126 @@
       "tags": [
         "Residential Project",
         "Surat",
+        "4 Photos"
+      ],
+      "featured": true,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-14",
+      "portfolioNo": 14,
+      "title": "Shahid Veer Bhagat Singh Garden",
+      "category": "landscape",
+      "sector": "Landscape",
+      "location": "Surat",
+      "area": "Public Urban Garden",
+      "hasPhotos": true,
+      "image": "assets/projects/shahid-veer-bhagat-singh-garden-01.jpg",
+      "gallery": [
+        { "src": "assets/projects/shahid-veer-bhagat-singh-garden-01.jpg", "caption": "Garden Walkway & Seating Area" },
+        { "src": "assets/projects/shahid-veer-bhagat-singh-garden-02.jpg", "caption": "Tree-Lined Garden Path" }
+      ],
+      "description": "Tree-lined public urban garden in Surat featuring paved pedestrian walkways, pathway lighting, and shaded outdoor seating areas.",
+      "tags": [
+        "Landscape Project",
+        "Surat",
+        "2 Photos"
+      ],
+      "featured": true,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-15",
+      "portfolioNo": 15,
+      "title": "Final Sant Shree Tulsidas Garden",
+      "category": "landscape",
+      "sector": "Landscape",
+      "location": "Surat",
+      "area": "Community Park & Garden",
+      "hasPhotos": true,
+      "image": "assets/projects/final-sant-shree-tulsidas-garden-01.jpg",
+      "gallery": [
+        { "src": "assets/projects/final-sant-shree-tulsidas-garden-01.jpg", "caption": "Garden Layout (Aerial View)" }
+      ],
+      "description": "Landscaped neighborhood park in Surat designed with octagonal perimeter walkways, shaded pavilions, lawn zones, and garden pole lighting.",
+      "tags": [
+        "Landscape Project",
+        "Surat",
+        "1 Photo"
+      ],
+      "featured": true,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-16",
+      "portfolioNo": 16,
+      "title": "Meera Heights",
+      "category": "residential",
+      "sector": "Residential",
+      "location": "Surat",
+      "area": "Multi-Tower Residential Complex",
+      "hasPhotos": true,
+      "image": "assets/projects/meera-heights-02.jpg",
+      "gallery": [
+        { "src": "assets/projects/meera-heights-01.jpg", "caption": "Front Elevation & Entrance Gate" },
+        { "src": "assets/projects/meera-heights-02.jpg", "caption": "Evening View" },
+        { "src": "assets/projects/meera-heights-03.jpg", "caption": "Front Elevation (Alternate View)" },
+        { "src": "assets/projects/meera-heights-04.jpg", "caption": "Internal Driveway & Parking Entry" },
+        { "src": "assets/projects/meera-heights-05.jpg", "caption": "Aerial View" }
+      ],
+      "description": "Multi-tower high-rise residential development in Surat featuring grand entrance plaza, internal driveway, basement parking entry, and landscaped podium.",
+      "tags": [
+        "Residential Project",
+        "Surat",
+        "5 Photos"
+      ],
+      "featured": true,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-17",
+      "portfolioNo": 17,
+      "title": "Surat Dream City Garden",
+      "category": "landscape",
+      "sector": "Landscape",
+      "location": "Surat",
+      "area": "Dream City Public Park",
+      "hasPhotos": true,
+      "image": "assets/projects/surat-dream-city-garden-01.jpg",
+      "gallery": [
+        { "src": "assets/projects/surat-dream-city-garden-01.jpg", "caption": "Garden Layout (Aerial View)" },
+        { "src": "assets/projects/surat-dream-city-garden-02.jpg", "caption": "Entrance Gate & Central Plaza (Aerial View)" },
+        { "src": "assets/projects/surat-dream-city-garden-03.jpg", "caption": "Main Entrance Gate" }
+      ],
+      "description": "Large-scale public park in Surat Dream City featuring tensile-canopy central seating plaza, landscaped trails, water channel, and monumental entrance gate.",
+      "tags": [
+        "Landscape Project",
+        "Surat",
+        "3 Photos"
+      ],
+      "featured": true,
+      "completionYear": "2025"
+    },
+    {
+      "id": "proj-18",
+      "portfolioNo": 18,
+      "title": "Bhagyashree Textile Park",
+      "category": "industrial",
+      "sector": "Industrial",
+      "location": "Palsana, Surat",
+      "area": "Industrial Textile Park",
+      "hasPhotos": true,
+      "image": "assets/projects/bhagyashree-textile-park-01.jpg",
+      "gallery": [
+        { "src": "assets/projects/bhagyashree-textile-park-01.jpg", "caption": "Main Entrance Gate (Aerial View)" },
+        { "src": "assets/projects/bhagyashree-textile-park-02.jpg", "caption": "Main Entrance Gate" },
+        { "src": "assets/projects/bhagyashree-textile-park-03.jpg", "caption": "Plot Layout & Internal Roads (Aerial View)" },
+        { "src": "assets/projects/bhagyashree-textile-park-04.jpg", "caption": "Site Context (Aerial View)" }
+      ],
+      "description": "Industrial textile park development in Palsana, Surat featuring monumental entrance gate, planned industrial plot layout, wide internal roads, and site infrastructure.",
+      "tags": [
+        "Industrial Project",
+        "Palsana, Surat",
         "4 Photos"
       ],
       "featured": true,
