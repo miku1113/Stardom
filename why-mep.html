@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Why MEP Engineering Matters | Stratum Engineering</title>
+  <meta name="description" content="Why mechanical, electrical, plumbing and fire design matters for safety, comfort, running cost and site coordination. Stratum Engineering, Surat, India.">
+  <link rel="canonical" href="https://stratum-engineering.com/why-mep.html">
+
+  <!-- Favicon: Official Stratum S 3D Monogram -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png?v=8.0">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-s.png?v=8.0">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-s.svg?v=8.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=8.0">
+
+  <!-- Google Fonts: Source Sans Pro & Source Sans 3 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400;1,600;1,700&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css?v=56.0">
+  <link rel="stylesheet" href="css/light-theme.css?v=3.0">
+
+  <style>
+    .why-mep-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .why-mep-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .why-mep-card {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .why-mep-card:hover {
+      border-color: var(--color-border-hover);
+      transform: translateY(-2px);
+    }
+    .why-mep-card.accent-top {
+      border-top: 3px solid var(--card-accent, var(--color-accent));
+    }
+    .why-mep-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--card-accent, var(--color-accent));
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .why-mep-card h3 {
+      color: var(--color-text-title);
+      font-size: 19px;
+      margin: 0 0 8px;
+    }
+    .why-mep-card p {
+      color: var(--color-text-body);
+      margin: 0;
+      line-height: 1.65;
+    }
+    .why-mep-card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--color-text-body);
+    }
+    .why-mep-card li {
+      margin: 6px 0;
+    }
+    .why-mep-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      background: var(--color-bg-card);
+    }
+    .why-mep-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .why-mep-table th {
+      background: var(--color-bg-surface);
+      color: var(--color-text-title);
+      text-align: left;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .why-mep-table td {
+      padding: 14px 18px;
+      border-top: 1px solid var(--color-border);
+      color: var(--color-text-body);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .why-mep-table td:first-child {
+      color: var(--color-text-title);
+      font-weight: 600;
+      width: 42%;
+      border-left: 3px solid var(--color-accent);
+    }
+    .why-mep-steps {
+      counter-reset: mepstep;
+      display: grid;
+      gap: 16px;
+    }
+    .why-mep-step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 16px;
+      align-items: start;
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .why-mep-step::before {
+      counter-increment: mepstep;
+      content: counter(mepstep, decimal-leading-zero);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--step-accent, var(--color-accent));
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+    .why-mep-step h3 {
+      margin: 0 0 6px;
+      color: var(--color-text-title);
+      font-size: 18px;
+    }
+    .why-mep-step p {
+      margin: 0;
+      color: var(--color-text-body);
+      line-height: 1.6;
+    }
+    .why-mep-chart {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .why-mep-chart svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .why-mep-chart small {
+      color: var(--color-text-subtle);
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .why-mep-qs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    }
+    .why-mep-qs li {
+      background: var(--color-bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 15px 18px 15px 46px;
+      position: relative;
+      color: var(--color-text-title);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .why-mep-qs li::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      width: 8px;
+      height: 14px;
+      border: solid var(--color-accent);
+      border-width: 0 3px 3px 0;
+      transform: rotate(45deg);
+    }
+    .why-mep-note {
+      background: rgba(250, 107, 5, 0.08);
+      border-left: 4px solid var(--color-accent);
+      border-radius: 8px;
+      padding: 16px 20px;
+      color: var(--color-text-title);
+      font-weight: 600;
+      margin-top: 24px;
+      line-height: 1.6;
+    }
+    @media (max-width: 600px) {
+      .why-mep-grid-2, .why-mep-qs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- catalog:header -->
+  <script>
+    (function() {
+      try {
+        var theme = localStorage.getItem('stratum_theme');
+        if (theme === 'light') {
+          document.documentElement.classList.add('light-theme');
+          if (document.body) document.body.classList.add('light-theme');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="container">
+      <div class="topbar-info">
+        <a href="tel:+919099855212" class="topbar-item" title="Call Stratum">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span>+91 90998 55212</span>
+        </a>
+        <a href="mailto:info@stratumengineerings.com" class="topbar-item topbar-email" title="Email Stratum">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>info@stratumengineerings.com</span>
+        </a>
+        <div class="topbar-item topbar-location">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span>Surat, Gujarat</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="site-brand" aria-label="Stratum Engineering">
+        <img src="assets/stratum-official-logo.png?v=12.0" alt="Stratum Engineering" class="brand-logo-img logo-dark" style="height:56px; width:auto; object-fit:contain; display:block;">
+        <img src="assets/stratum-official-logo-black.png?v=13.0" alt="Stratum Engineering" class="brand-logo-img logo-light" style="height:56px; width:auto; object-fit:contain; display:none;">
+      </a>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">About Us</a></div>
+        <div class="nav-item has-mega">
+          <a href="services.html" class="nav-link">
+            <span>Services</span>
+            <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </a>
+          <div class="mega-dropdown service-catalog-menu">
+              <section class="catalog-menu-group">
+                <h2><a href="services-mep.html">MEP Design Services</a></h2>
+                <ul><li><a href="services-mechanical-hvac.html">Mechanical/HVAC Design</a></li><li><a href="services-electrical-design.html">Electrical Design</a></li><li><a href="services-plumbing-design.html">Plumbing Design</a></li><li><a href="services-fire-protection.html">Fire Protection Design</a></li></ul>
+              </section>
+              <section class="catalog-menu-group">
+                <h2><a href="services-construction.html">Construction Support Services</a></h2>
+                <ul><li><a href="services-quantity-takeoff.html">Quantity Takeoff Services</a></li><li><a href="services-qa-qc.html">QA/QC Services</a></li></ul>
+              </section>
+          </div>
+        </div>
+        <div class="nav-item"><a href="why-mep.html" class="nav-link active" aria-current="page">Why MEP</a></div>
+        <div class="nav-item"><a href="portfolio.html" class="nav-link">Projects</a></div>
+        <div class="nav-item"><a href="sectors.html" class="nav-link">Industries</a></div>
+        <div class="nav-item"><a href="career.html" class="nav-link">Careers</a></div>
+        <div class="nav-item"><a href="contact.html" class="nav-link">Contact Us</a></div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Toggle Dark and Light Mode" title="Toggle Dark/Light Mode">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+        <button type="button" class="btn btn-primary site-enquiry trigger-modal">Discuss Your Project</button>
+        <button class="mobile-toggle" aria-label="Open mobile menu">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="mobile-drawer" aria-label="Mobile navigation">
+    <div class="drawer-header">
+      <img src="assets/stratum-official-logo.png?v=12.0" alt="Stratum Engineering" class="drawer-logo-img logo-dark" style="height:44px; width:auto; object-fit:contain; display:block;">
+      <img src="assets/stratum-official-logo-black.png?v=13.0" alt="Stratum Engineering" class="drawer-logo-img logo-light" style="height:44px; width:auto; object-fit:contain; display:none;">
+      <button type="button" class="drawer-close-btn" aria-label="Close mobile menu">&times;</button>
+    </div>
+    <div class="drawer-cta-box">
+      <button type="button" class="btn btn-primary site-enquiry drawer-enquiry trigger-modal">Discuss Your Project</button>
+      <button class="drawer-theme-toggle-btn" type="button" aria-label="Toggle theme">
+        <span class="theme-icon-moon-label" style="display:inline-flex; align-items:center; gap:8px;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg> Switch to Light Mode</span>
+        <span class="theme-icon-sun-label" style="display:inline-flex; align-items:center; gap:8px;"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg> Switch to Dark Mode</span>
+      </button>
+    </div>
+    <div class="drawer-links">
+      <a href="index.html" class="drawer-link">Home</a>
+      <a href="about.html" class="drawer-link">About Us</a>
+      <details class="drawer-service-catalog">
+        <summary>Services</summary>
+        <a href="services.html" class="drawer-link">All services</a>
+              <section class="catalog-menu-group">
+                <h2><a href="services-mep.html">MEP Design Services</a></h2>
+                <ul><li><a href="services-mechanical-hvac.html">Mechanical/HVAC Design</a></li><li><a href="services-electrical-design.html">Electrical Design</a></li><li><a href="services-plumbing-design.html">Plumbing Design</a></li><li><a href="services-fire-protection.html">Fire Protection Design</a></li></ul>
+              </section>
+              <section class="catalog-menu-group">
+                <h2><a href="services-construction.html">Construction Support Services</a></h2>
+                <ul><li><a href="services-quantity-takeoff.html">Quantity Takeoff Services</a></li><li><a href="services-qa-qc.html">QA/QC Services</a></li></ul>
+              </section>
+      </details>
+      <a href="why-mep.html" class="drawer-link active" aria-current="page">Why MEP</a>
+      <a href="portfolio.html" class="drawer-link">Projects</a>
+      <a href="sectors.html" class="drawer-link">Industries</a>
+      <a href="career.html" class="drawer-link">Careers</a>
+      <a href="contact.html" class="drawer-link">Contact Us</a>
+      <a href="blog.html" class="drawer-link">Design Notes</a>
+      <a href="process.html" class="drawer-link">How We Work</a>
+      <a href="faqs.html" class="drawer-link">FAQs</a>
+    </div>
+    <div style="margin-top:auto; padding-top:20px;">
+      <div class="drawer-contact-links">
+        <a href="tel:+919099855212">Call Stratum</a>
+        <a href="mailto:info@stratumengineerings.com">Email Stratum</a>
+      </div>
+    </div>
+  </aside>
+<!-- /catalog:header -->
+
+  <!-- PAGE HEADER BANNER -->
+  <section class="page-header-banner">
+    <div class="hero-backdrop-grid"></div>
+    <div class="container">
+      <div class="page-header-content">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span class="sep">/</span>
+          <span>Why MEP</span>
+        </div>
+        <h1 class="page-title">We design what <span style="color:var(--color-accent);">hides behind</span> the ceiling.</h1>
+        <p class="page-desc">Walls and floors make a building. Mechanical, electrical, plumbing and fire systems make it usable, and they are hard to change once built.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;">
+          <button type="button" class="btn btn-primary trigger-modal">Discuss your project</button>
+          <a href="process.html" class="btn btn-outline">How we work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIX REASONS -->
+  <section class="section-padding">
+    <div class="container">
+      <div style="margin-bottom:32px;">
+        <h2 class="section-title">Six reasons MEP design matters</h2>
+        <p class="section-subtitle" style="margin-top:8px;">Good MEP design shows up in safety, comfort, running cost and how smoothly the building gets built.</p>
+      </div>
+      <div class="why-mep-grid-3">
+        <div class="why-mep-card accent-top" style="--card-accent:#E2504A">
+          <div class="why-mep-num">1</div>
+          <h3>Safety first</h3>
+          <p>Fire protection, electrical protection and safe water supply protect the people in a building and the property itself.</p>
+        </div>
+        <div class="why-mep-card accent-top" style="--card-accent:#3B9AE1">
+          <div class="why-mep-num">2</div>
+          <h3>Comfort and health</h3>
+          <p>The right temperature, fresh air, clean water and good lighting decide whether people can work, rest and heal in a space.</p>
+        </div>
+        <div class="why-mep-card accent-top" style="--card-accent:#F2B134">
+          <div class="why-mep-num">3</div>
+          <h3>Lower running cost</h3>
+          <p>Systems sized to the real load cost less to run for the life of the building. Oversized equipment wastes money, undersized equipment fails.</p>
+        </div>
+        <div class="why-mep-card accent-top" style="--card-accent:#FA6B05">
+          <div class="why-mep-num">4</div>
+          <h3>Fewer site surprises</h3>
+          <p>When ducts, pipes, trays and sprinklers are coordinated on drawings, clashes are solved on paper, not by cutting and rework on site.</p>
+        </div>
+        <div class="why-mep-card accent-top" style="--card-accent:#3DB27A">
+          <div class="why-mep-num">5</div>
+          <h3>Code compliance</h3>
+          <p>Designs follow NBC 2016, IS codes and ECBC, and come with the drawings needed for authority submission.</p>
+        </div>
+        <div class="why-mep-card accent-top" style="--card-accent:#6366F1">
+          <div class="why-mep-num">6</div>
+          <h3>Clear cost control</h3>
+          <p>A bill of quantities from the drawings lets you compare tenders on the same numbers and plan the budget before buying.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAKEHOLDER BENEFITS -->
+  <section class="section-padding" style="border-top:1px solid var(--color-border); background:var(--color-bg-surface);">
+    <div class="container">
+      <div style="margin-bottom:32px;">
+        <h2 class="section-title">What good MEP design gives everyone</h2>
+        <p class="section-subtitle" style="margin-top:8px;">Owners, architects, contractors and the people who use the building all benefit.</p>
+      </div>
+      <div class="why-mep-grid-2">
+        <div class="why-mep-card">
+          <h3>Owners &amp; developers</h3>
+          <ul>
+            <li>Predictable budget and schedule</li>
+            <li>Lower running costs</li>
+            <li>Fewer defects after handover</li>
+            <li>Smoother approvals</li>
+          </ul>
+        </div>
+        <div class="why-mep-card">
+          <h3>Architects</h3>
+          <ul>
+            <li>Services that fit ceiling heights and shafts</li>
+            <li>Early advice on plant and shaft space</li>
+            <li>Design intent protected</li>
+          </ul>
+        </div>
+        <div class="why-mep-card">
+          <h3>Contractors</h3>
+          <ul>
+            <li>Coordinated drawings to build from</li>
+            <li>Clear quantities for procurement</li>
+            <li>Sleeves marked before slabs are cast</li>
+          </ul>
+        </div>
+        <div class="why-mep-card">
+          <h3>People who use the building</h3>
+          <ul>
+            <li>Comfortable temperature and fresh air</li>
+            <li>Clean water and steady power</li>
+            <li>A safe building with working fire systems</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHEN MISSED OR RUSHED -->
+  <section class="section-padding" style="border-top:1px solid var(--color-border);">
+    <div class="container">
+      <div style="margin-bottom:28px;">
+        <h2 class="section-title">When MEP design is missed or rushed</h2>
+        <p class="section-subtitle" style="margin-top:8px;">These are the problems that coordinated design is meant to prevent.</p>
+      </div>
+      <div class="why-mep-table-wrap">
+        <table class="why-mep-table">
+          <thead>
+            <tr>
+              <th>If this is missed</th>
+              <th>What often follows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Cooling load guessed, not calculated</td><td>Rooms too hot, or oversized equipment that costs more to buy and run</td></tr>
+            <tr><td>Services not coordinated</td><td>Clashes found on site, then cutting and rework</td></tr>
+            <tr><td>Sleeves and cutouts not marked</td><td>Drilling through finished slabs and beams</td></tr>
+            <tr><td>Shafts and plant rooms too small</td><td>Equipment that cannot be installed or serviced</td></tr>
+            <tr><td>Fire pump or water storage undersized</td><td>Failed inspections and approval delays</td></tr>
+            <tr><td>No quantities before tender</td><td>Bids that cannot be compared, and budget overruns</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUE ACROSS LIFECYCLE -->
+  <section class="section-padding" style="border-top:1px solid var(--color-border); background:var(--color-bg-surface);">
+    <div class="container">
+      <div style="margin-bottom:28px;">
+        <h2 class="section-title">Value across the building's life</h2>
+        <p class="section-subtitle" style="margin-top:8px;">Good MEP design pays back long after the drawings are issued.</p>
+      </div>
+      <div class="why-mep-steps">
+        <div class="why-mep-step" style="--step-accent:#3B9AE1">
+          <div>
+            <h3>Design</h3>
+            <p>Systems sized to the real load. Space reserved for plant and shafts. Drawings ready for authority submission.</p>
+          </div>
+        </div>
+        <div class="why-mep-step" style="--step-accent:#F2B134">
+          <div>
+            <h3>Construction</h3>
+            <p>Coordinated drawings to build from. Fewer clashes and site queries. Quantities ready for procurement.</p>
+          </div>
+        </div>
+        <div class="why-mep-step" style="--step-accent:#3DB27A">
+          <div>
+            <h3>Handover</h3>
+            <p>Site work checked against the design. Issues caught before ceilings close. Fewer defects to fix later.</p>
+          </div>
+        </div>
+        <div class="why-mep-step" style="--step-accent:#E2504A">
+          <div>
+            <h3>Operation</h3>
+            <p>Lower energy and water use. Plant that can be reached and serviced. A reliable, safe building day to day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DECIDE EARLY CHART -->
+  <section class="section-padding" style="border-top:1px solid var(--color-border);">
+    <div class="container">
+      <div style="margin-bottom:28px;">
+        <h2 class="section-title">Decide early, on paper</h2>
+        <p class="section-subtitle" style="margin-top:8px;">Changes are easiest and cheapest while the building is still drawings. That is where Stratum works: concept to design.</p>
+      </div>
+      <div class="why-mep-chart">
+        <svg viewBox="0 0 640 270" role="img" aria-label="Illustrative chart: ease of improving the design falls and the cost of making a change rises from concept to construction and use">
+          <rect x="50" y="20" width="135" height="190" fill="rgba(250, 107, 5, 0.08)"/>
+          <rect x="320" y="20" width="135" height="190" fill="rgba(255, 255, 255, 0.04)"/>
+          <line x1="50" y1="210" x2="590" y2="210" stroke="#71717A"/>
+          <line x1="50" y1="20" x2="50" y2="210" stroke="#71717A"/>
+          <path d="M50 30 C 240 26, 290 196, 590 200" fill="none" stroke="#3DB27A" stroke-width="4"/>
+          <path d="M50 204 C 360 200, 420 40, 590 28" fill="none" stroke="#E2504A" stroke-width="4"/>
+          <g fill="#A1A1AA" font-size="13" font-weight="700" text-anchor="middle">
+            <text x="117" y="232">CONCEPT</text><text x="252" y="232">DESIGN</text><text x="387" y="232">CONSTRUCTION</text><text x="522" y="232">IN USE</text>
+          </g>
+          <text x="62" y="190" fill="#E2504A" font-size="13" font-weight="700">Cost of making a change</text>
+          <text x="580" y="186" fill="#3DB27A" font-size="13" font-weight="700" text-anchor="end">Ease of improving the design</text>
+          <text x="62" y="12" fill="#FA6B05" font-size="12" font-weight="700">WHERE STRATUM WORKS: CONCEPT TO DESIGN</text>
+        </svg>
+        <small>Illustrative only. MEP layouts are hard to alter once ceilings and slabs are built.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS TO ASK -->
+  <section class="section-padding" style="border-top:1px solid var(--color-border); background:var(--color-bg-surface);">
+    <div class="container">
+      <div style="margin-bottom:28px;">
+        <h2 class="section-title">Questions to ask any MEP consultant</h2>
+        <p class="section-subtitle" style="margin-top:8px;">Use these when you compare consultants, including us.</p>
+      </div>
+      <ul class="why-mep-qs">
+        <li>How is the cooling load calculated for each space?</li>
+        <li>Are all four systems drawn on one coordinated set?</li>
+        <li>Are shafts, plant rooms and sleeves confirmed before construction?</li>
+        <li>Which codes does the design follow?</li>
+        <li>Will I get a bill of quantities with the drawings?</li>
+        <li>Who checks that site work matches the design?</li>
+      </ul>
+      <div class="why-mep-note">At Stratum, these answers sit in the design basis (stage 1), the coordinated layouts (stage 3) and the issued drawings and bill of quantities (stage 4).</div>
+    </div>
+  </section>
+
+  <!-- COMMON QUESTIONS -->
+  <section class="section-padding" style="border-top:1px solid var(--color-border);">
+    <div class="container">
+      <div style="margin-bottom:28px;">
+        <h2 class="section-title">Common questions</h2>
+      </div>
+      <div class="why-mep-grid-2">
+        <div class="why-mep-card">
+          <h3>Why do I need a separate MEP design?</h3>
+          <p>Because ducts, cables, pipes and sprinklers share the same ceiling and shafts. Designing them together, from the architect's drawings, avoids clashes and gives you quantities and approval drawings before site work starts.</p>
+        </div>
+        <div class="why-mep-card">
+          <h3>When should MEP design start?</h3>
+          <p>As early as the architectural plans allow. Plant rooms, shafts and ceiling heights are set early, and they are expensive to change later.</p>
+        </div>
+        <div class="why-mep-card">
+          <h3>What do you need to start?</h3>
+          <p>Floor plans, the building type and location, the project stage and the disciplines you need.</p>
+        </div>
+        <div class="why-mep-card">
+          <h3>Where do you work?</h3>
+          <p>We design for building projects across India from our Surat office.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding" style="border-top:1px solid var(--color-border); background:var(--color-bg-surface); text-align:center;">
+    <div class="container">
+      <h2 class="section-title">Discuss your project</h2>
+      <p class="section-subtitle" style="max-width:42em; margin:12px auto 28px;">Tell us the building type, location and project stage. If you have floor plans, send them with your enquiry.</p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+        <button type="button" class="btn btn-primary trigger-modal">Send a project enquiry</button>
+        <a href="tel:+919099855212" class="btn btn-outline">+91 90998 55212</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/stratum-official-logo.png?v=12.0" alt="Stratum Engineering" class="footer-logo-img logo-dark" style="height:48px; width:auto; object-fit:contain; display:block;">
+          <img src="assets/stratum-official-logo-black.png?v=13.0" alt="Stratum Engineering" class="footer-logo-img logo-light" style="height:48px; width:auto; object-fit:contain; display:none;">
+          <p>Mechanical, electrical, plumbing and fire protection design for building projects in India.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services-mechanical-hvac.html">Mechanical / HVAC</a></li>
+            <li><a href="services-electrical-design.html">Electrical Design</a></li>
+            <li><a href="services-plumbing-design.html">Plumbing Design</a></li>
+            <li><a href="services-fire-protection.html">Fire Protection</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="why-mep.html">Why MEP</a></li>
+            <li><a href="process.html">How We Work</a></li>
+            <li><a href="portfolio.html">Projects</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+919099855212">+91 90998 55212</a></li>
+            <li><a href="mailto:info@stratumengineerings.com">info@stratumengineerings.com</a></li>
+            <li><span>Surat, Gujarat, India</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Stratum MEP Engineering. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT ENQUIRY MODAL -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="enquiry-title" hidden>
+    <div class="modal-content">
+      <button class="modal-close-btn" type="button" aria-label="Close dialog">&times;</button>
+      <div style="font-family:var(--font-main); font-size:11px; font-weight:700; color:var(--color-copper); letter-spacing:1.2px; text-transform:uppercase; margin-bottom:8px;">PROJECT CONSULTATION</div>
+      <h3 class="modal-title" id="enquiry-title" style="margin-bottom:8px;">Discuss Your Project</h3>
+      <p class="modal-desc" style="font-size:13.5px; color:#A1A1AA; line-height:1.5; margin-bottom:20px;">
+        Tell us about your project requirements. Directly sent to our engineering team at <a href="mailto:info@stratumengineerings.com" style="color:var(--color-copper); text-decoration:underline;">info@stratumengineerings.com</a>.
+      </p>
+
+      <form class="project-form" method="post" action="https://formsubmit.co/ajax/info@stratumengineerings.com">
+        <input type="hidden" name="_subject" value="Stratum Enquiry">
+        <input type="hidden" name="Enquiry Type" value="Stratum Enquiry">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="modal-name">Full Name *</label>
+            <input type="text" id="modal-name" name="name" class="form-input" placeholder="e.g. Rahul Sharma" autocomplete="name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-email">Work Email *</label>
+            <input type="email" id="modal-email" name="email" class="form-input" placeholder="name@company.com" autocomplete="email" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="modal-phone">Phone Number *</label>
+            <input type="tel" id="modal-phone" name="phone" class="form-input" placeholder="+91 98765 43210" autocomplete="tel" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-firm">Company / Firm</label>
+            <input type="text" id="modal-firm" name="firm" class="form-input" placeholder="Developer / Firm Name" autocomplete="organization">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="modal-location">Project Location / City</label>
+            <input type="text" id="modal-location" name="location" class="form-input" placeholder="e.g. Surat, Gujarat, Mumbai">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="modal-type">Building Type</label>
+            <select id="modal-type" name="building_type" class="form-select">
+              <option value="">Select Project Type...</option>
+              <option value="Commercial Office / IT Park">Commercial Office / IT Park</option>
+              <option value="Data Center / Critical Facility">Data Center / Critical Facility</option>
+              <option value="Hospital & Healthcare Facility">Hospital &amp; Healthcare Facility</option>
+              <option value="Residential High-Rise / Township">Residential High-Rise / Township</option>
+              <option value="Industrial & Warehouse">Industrial &amp; Warehouse</option>
+              <option value="Hotel & Hospitality">Hotel &amp; Hospitality</option>
+              <option value="Retail & Mall">Retail &amp; Mall</option>
+              <option value="Other Project">Other Project</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label" style="margin-bottom:8px;">Disciplines Needed</div>
+          <div class="form-checkbox-group" style="grid-template-columns: repeat(2, 1fr); gap: 8px;">
+            <label class="checkbox-label"><input type="checkbox" name="service" value="Mechanical & HVAC Design"><span>HVAC &amp; Mechanical</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="service" value="Electrical & Substation (11/33kV)"><span>Electrical &amp; Substation</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="service" value="Public Health Engineering (PHE)"><span>Public Health &amp; Plumbing</span></label>
+            <label class="checkbox-label"><input type="checkbox" name="service" value="Fire & Life Safety (NBC Part 4)"><span>Fire &amp; Life Safety</span></label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="modal-details">Project Scope &amp; Brief *</label>
+          <textarea id="modal-details" name="details" class="form-textarea" rows="3" placeholder="Tell us about the project scope, built-up area (sq ft), target timeline, or specific engineering requirements..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; padding:15px; font-size:15px; font-weight:700; border-radius:9999px; cursor:pointer;">
+          Submit Enquiry &rarr;
+        </button>
+        <p class="inquiry-status" role="status" style="margin-top:14px; font-size:13.5px; text-align:center; min-height:20px;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/main.js?v=47.0"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Why do I need a separate MEP design?","acceptedAnswer":{"@type":"Answer","text":"Because ducts, cables, pipes and sprinklers share the same ceiling and shafts. Designing them together, from the architect's drawings, avoids clashes and gives you quantities and approval drawings before site work starts."}},
+  {"@type":"Question","name":"When should MEP design start?","acceptedAnswer":{"@type":"Answer","text":"As early as the architectural plans allow. Plant rooms, shafts and ceiling heights are set early, and they are expensive to change later."}},
+  {"@type":"Question","name":"What do you need to start?","acceptedAnswer":{"@type":"Answer","text":"Floor plans, the building type and location, the project stage and the disciplines you need."}}
+  ]}
+  </script>
+</body>
+</html>
